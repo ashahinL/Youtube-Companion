@@ -559,8 +559,8 @@ export default async function run(t) {
   const s = settings ? settings[0] : '';
   const groupIds = [...s.matchAll(/<fieldset class="group" id="([^"]+)"/g)].map((m) => m[1]);
   t.check(
-    'settings groups are appearance, notifications, feed, audio, backup',
-    groupIds.join() === 'settings-appearance,settings-notifications,settings-feed,settings-audio,settings-backup',
+    'settings groups are appearance, notifications, feed, audio, YouTube, backup',
+    groupIds.join() === 'settings-appearance,settings-notifications,settings-feed,settings-audio,settings-youtube,settings-backup',
     groupIds.join(),
   );
   t.check(

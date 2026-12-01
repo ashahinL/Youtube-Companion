@@ -433,13 +433,15 @@ export default async function run(t) {
       keptGroup.feed.group === 'Podcasts' && keptGroup.feed.favoritesOnly === true,
     );
 
-    await writeSettings({ youtube: { hideHomeShorts: true } });
-    await writeSettings({ poll: { intervalMinutes: 45 } });
+    await Promise.all([
+      writeSettings({ youtube: { hideHomeShorts: true } }),
+      writeSettings({ poll: { intervalMinutes: 45 } }),
+    ]);
     const later = await readSettings();
     t.check('a later patch does not flatten an earlier one',
       later.alerts.enabled === false && later.poll.intervalMinutes === 45);
     t.check('poll siblings survive a nested patch', later.poll.enabled === true);
-    t.check('a later settings write keeps Shorts hidden', later.youtube.hideHomeShorts === true);
+    t.check('overlapping settings writes keep Shorts hidden', later.youtube.hideHomeShorts === true);
 
     t.section('onSettingsChanged');
 

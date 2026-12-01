@@ -199,12 +199,18 @@ export async function migrateAudioCover() {
   return plan;
 }
 
-export async function writeSettings(patch) {
-  await migrateAudioCover();
-  const current = await readSettings();
-  const next = clampSettings(merge(current, patch));
-  await globalThis.chrome.storage.local.set({ settings: next });
-  return next;
+let settingsWrites = Promise.resolve();
+
+export function writeSettings(patch) {
+  const write = settingsWrites.then(async () => {
+    await migrateAudioCover();
+    const current = await readSettings();
+    const next = clampSettings(merge(current, patch));
+    await globalThis.chrome.storage.local.set({ settings: next });
+    return next;
+  });
+  settingsWrites = write.then(() => {}, () => {});
+  return write;
 }
 
 export function onSettingsChanged(callback) {

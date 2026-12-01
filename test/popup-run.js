@@ -849,6 +849,7 @@ async function scenarios(ctx) {
   replies.updateSettings = (msg) => {
     if (msg.patch?.ui) state.settings.ui = { ...state.settings.ui, ...msg.patch.ui };
     if (msg.patch?.feed) state.settings.feed = { ...state.settings.feed, ...msg.patch.feed };
+    if (msg.patch?.youtube) state.settings.youtube = { ...state.settings.youtube, ...msg.patch.youtube };
     return snapshot();
   };
   const darkOpt = document.querySelector('#settings-appearance input[name="ui-theme"][value="dark"]');
@@ -863,6 +864,14 @@ async function scenarios(ctx) {
   );
   document.querySelector('#settings-appearance input[name="ui-theme"][value="system"]').closest('label').click();
   await settle();
+  const shorts = document.querySelector('#settings-youtube [data-setting="youtube.hideHomeShorts"]');
+  check('the YouTube group shows Shorts by default', shorts?.checked === false);
+  for (const hide of [true, false]) {
+    shorts?.closest('label').click();
+    await settle();
+    check(`the Shorts switch saves ${hide ? 'Hide' : 'Show'}`,
+      shorts?.checked === hide && state.settings.youtube.hideHomeShorts === hide);
+  }
   replies.updateSettings = keepUpdate;
 
   mock.tabsCreated.length = 0;
