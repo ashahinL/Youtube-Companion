@@ -52,6 +52,9 @@
       locale: 'auto',
       theme: 'system',
     },
+    youtube: {
+      hideHomeShorts: false,
+    },
     audio: {
       openFeedInAudioMode: false,
       restoreQuality: 'hd720',

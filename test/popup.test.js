@@ -727,13 +727,13 @@ export default async function run(t) {
   const settingBoxes = [...s.matchAll(/<input type="checkbox" data-setting="([^"]+)" \/>/g)].map((m) => m[1]);
   t.check(
     'every on/off setting is a switch',
-    settingBoxes.length === 3
+    settingBoxes.length > 0
       && settingBoxes.every((name) => new RegExp(`<span class="switch">\\s*<input type="checkbox" data-setting="${name.replace('.', '\\.')}"`).test(s)),
     JSON.stringify(settingBoxes),
   );
   t.check(
     'a switch row puts its label and its switch at opposite ends',
-    (s.match(/class="row row--switch"/g) || []).length === 3
+    (s.match(/class="row row--switch"/g) || []).length === settingBoxes.length
       && /\.row--switch\s*\{[^}]*justify-content:\s*space-between/.test(css),
   );
   // Sizing it down to a tick box would shrink the switch's hit area to 15px

@@ -1,0 +1,12 @@
+html[data-ytc-hide-home-shorts] ytd-browse[page-subtype='home'] :is(
+  ytd-rich-section-renderer:has(
+    ytd-rich-shelf-renderer[is-shorts],
+    ytd-reel-shelf-renderer,
+    ytm-shorts-lockup-view-model,
+    ytm-shorts-lockup-view-model-v2
+  ),
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-reel-shelf-renderer
+) {
+  display: none !important;
+}

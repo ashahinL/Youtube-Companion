@@ -47,6 +47,12 @@
     },
     {
       "matches": ["https://www.youtube.com/*"],
+      "js": ["src/content/home-shorts.js"],
+      "css": ["src/content/home-shorts.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
       "js": ["src/content/core.js", "src/content/content.js"],
       "css": ["src/content/overlay.css"],
       "run_at": "document_idle"

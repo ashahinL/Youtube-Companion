@@ -785,6 +785,14 @@
     "message": "داكن",
     "description": "Theme option that pins the UI to the dark theme."
   },
+  "settingsYouTube": {
+    "message": "يوتيوب",
+    "description": "Settings group heading for options that affect YouTube pages."
+  },
+  "settingsHideHomeShorts": {
+    "message": "إخفاء الفيديوهات القصيرة من صفحة يوتيوب الرئيسية",
+    "description": "Switch label for hiding Shorts shelves on the YouTube homepage."
+  },
   "settingsBackup": {
     "message": "النسخة الاحتياطية",
     "description": "Settings group heading for export and import."

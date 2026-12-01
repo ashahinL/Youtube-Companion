@@ -80,6 +80,8 @@ export default async function run(t) {
       partial.alerts.notifyNormal === true);
     t.check('unrelated groups stay at their defaults',
       partial.poll.intervalMinutes === 30 && partial.feed.maxItems === 500);
+    t.check('settings saved before the Shorts switch keep Shorts visible',
+      partial.youtube.hideHomeShorts === false);
 
     t.section('unknown keys');
 
@@ -431,11 +433,13 @@ export default async function run(t) {
       keptGroup.feed.group === 'Podcasts' && keptGroup.feed.favoritesOnly === true,
     );
 
+    await writeSettings({ youtube: { hideHomeShorts: true } });
     await writeSettings({ poll: { intervalMinutes: 45 } });
     const later = await readSettings();
     t.check('a later patch does not flatten an earlier one',
       later.alerts.enabled === false && later.poll.intervalMinutes === 45);
     t.check('poll siblings survive a nested patch', later.poll.enabled === true);
+    t.check('a later settings write keeps Shorts hidden', later.youtube.hideHomeShorts === true);
 
     t.section('onSettingsChanged');
 

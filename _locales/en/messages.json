@@ -785,6 +785,14 @@
     "message": "Dark",
     "description": "Theme option that pins the UI to the dark theme."
   },
+  "settingsYouTube": {
+    "message": "YouTube",
+    "description": "Settings group heading for options that affect YouTube pages."
+  },
+  "settingsHideHomeShorts": {
+    "message": "Hide Shorts on the YouTube homepage",
+    "description": "Switch label for hiding Shorts shelves on the YouTube homepage."
+  },
   "settingsBackup": {
     "message": "Backup",
     "description": "Settings group heading for export and import."

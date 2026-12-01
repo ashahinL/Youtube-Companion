@@ -6,6 +6,8 @@ shipped yet waits under Unreleased. How a version ships:
 
 ## Unreleased
 
+- Settings has a switch to hide Shorts on the YouTube homepage.
+
 ## 2.2.1 — 2026-10-16
 
 2.2.0 never reached the stores: these fixes came first. Updating from 2.1.0

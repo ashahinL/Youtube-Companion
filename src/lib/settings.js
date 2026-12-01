@@ -31,6 +31,9 @@ export const DEFAULT_SETTINGS = {
     // 'system' follows the OS; 'light' | 'dark' pin the extension pages.
     theme: 'system',
   },
+  youtube: {
+    hideHomeShorts: false,
+  },
   audio: {
     // Off: the row opens normally and its button opens in audio mode. On: those swap.
     openFeedInAudioMode: false,
@@ -132,6 +135,7 @@ export function clampSettings(s) {
   const alerts = isPlainObject(src.alerts) ? src.alerts : {};
   const feed = isPlainObject(src.feed) ? src.feed : {};
   const ui = isPlainObject(src.ui) ? src.ui : {};
+  const youtube = isPlainObject(src.youtube) ? src.youtube : {};
   const audio = isPlainObject(src.audio) ? src.audio : {};
   const d = DEFAULT_SETTINGS;
 
@@ -155,6 +159,9 @@ export function clampSettings(s) {
       locale: LOCALES.has(ui.locale) ? ui.locale : 'auto',
       // Anything outside the shipped themes follows the OS.
       theme: THEMES.has(ui.theme) ? ui.theme : 'system',
+    },
+    youtube: {
+      hideHomeShorts: youtube.hideHomeShorts === true,
     },
     audio: {
       openFeedInAudioMode: boolOf(audio, 'openFeedInAudioMode', d.audio.openFeedInAudioMode),

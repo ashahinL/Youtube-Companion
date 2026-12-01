@@ -67,7 +67,8 @@ Moved word for word from CLAUDE.md on 2026-11-09. "This file" and "the list belo
 - **Settings**, top to bottom: Appearance (Language, Theme as segmented
   rows), Notifications, Feed (check interval, keep-newest), Audio mode (the
   open-in-audio switch, the shortcut with Change, and Overlay look folded),
-  Backup, then one line of links: Support ♥ · Send feedback · What's new.
+  YouTube (hide Shorts on the homepage, off by default), Backup, then one line
+  of links: Support ♥ · Send feedback · What's new.
   No Advanced part. One check interval for every channel; alerts always use
   the channel picture; the only keyboard command is audio mode's.
 - **Follow card**: when the focused tab is a YouTube channel or video whose
