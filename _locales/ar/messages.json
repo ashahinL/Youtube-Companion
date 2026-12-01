@@ -789,9 +789,9 @@
     "message": "يوتيوب",
     "description": "Settings group heading for options that affect YouTube pages."
   },
-  "settingsHideHomeShorts": {
-    "message": "إخفاء الفيديوهات القصيرة من صفحة يوتيوب الرئيسية",
-    "description": "Switch label for hiding Shorts shelves on the YouTube homepage."
+  "settingsHideShorts": {
+    "message": "إخفاء الفيديوهات القصيرة من الصفحة الرئيسية والاشتراكات",
+    "description": "Switch label for hiding Shorts shelves on YouTube Home and Subscriptions."
   },
   "settingsBackup": {
     "message": "النسخة الاحتياطية",

@@ -1,4 +1,4 @@
-html[data-ytc-hide-home-shorts] ytd-browse[page-subtype='home'] :is(
+html[data-ytc-hide-shorts] ytd-browse:is([page-subtype='home'], [page-subtype='subscriptions']) :is(
   ytd-rich-section-renderer:has(
     ytd-rich-shelf-renderer[is-shorts],
     ytd-reel-shelf-renderer,

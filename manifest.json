@@ -47,8 +47,8 @@
     },
     {
       "matches": ["https://www.youtube.com/*"],
-      "js": ["src/content/home-shorts.js"],
-      "css": ["src/content/home-shorts.css"],
+      "js": ["src/content/shorts-visibility.js"],
+      "css": ["src/content/shorts-visibility.css"],
       "run_at": "document_start"
     },
     {

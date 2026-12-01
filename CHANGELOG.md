@@ -6,7 +6,7 @@ shipped yet waits under Unreleased. How a version ships:
 
 ## Unreleased
 
-- Settings has a switch to hide Shorts on the YouTube homepage.
+- Settings has a switch to hide Shorts on YouTube Home and Subscriptions.
 
 ## 2.2.1 — 2026-10-16
 

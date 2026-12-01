@@ -6,7 +6,7 @@
 
   function applySetting(settings) {
     document.documentElement.toggleAttribute(
-      'data-ytc-hide-home-shorts',
+      'data-ytc-hide-shorts',
       settings?.youtube?.hideHomeShorts === true,
     );
   }
